@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090607">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CART3R Shorts">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="description" content="Create faceless AI YouTube Shorts with scripts, generated scenes, narration and captions.">
+  <title>CART3R AI SHORTS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">C</span><span>CART3R <b>AI SHORTS</b></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav active" href="#studio"><span>▣</span> Video studio</a>
+      <a class="nav" href="#workflow"><span>⌁</span> Workflow</a>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        <div><strong>LOCAL STUDIO</strong><small id="connection-status">Checking connection…</small></div>
+      </div>
+    </aside>
+
+    <main class="main" id="studio">
+      <header class="topbar">
+        <div><div class="eyebrow">CREATOR WORKSPACE / 001</div><h1>Make your next <span>Short.</span></h1></div>
+        <div class="top-actions"><button class="install-button" id="install-btn" hidden>＋ INSTALL APP</button><div class="top-chip"><span class="live-dot"></span> CREATION MODE</div></div>
+      </header>
+
+      <section class="hero-card">
+        <div class="hero-copy">
+          <div class="eyebrow">FACELESS VIDEO GENERATOR</div>
+          <h2>Ideas in.<br><em>Shorts out.</em></h2>
+          <p>Turn a topic into a vertical video with a hook, narration, AI-generated visuals and captions.</p>
+          <a class="text-link" href="#workflow">HOW IT WORKS <span>↗</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="phone"><div class="phone-screen"><div class="screen-glow"></div><div class="play">▶</div><div class="screen-lines"><i></i><i></i><i></i></div></div></div>
+          <div class="floating-tag tag-top">9:16 / VERTICAL</div>
+          <div class="floating-tag tag-bottom">AI VISUALS + VOICE</div>
+        </div>
+      </section>
+
+      <div class="section-heading"><div><div class="eyebrow">01 / START WITH AN IDEA</div><h3>What should this Short be about?</h3></div><span class="step-count">STEP 01—04</span></div>
+
+      <section class="panel">
+        <label for="topic">VIDEO TOPIC</label>
+        <textarea id="topic" maxlength="240" placeholder="Example: 5 strange facts about the deep ocean…" rows="3"></textarea>
+        <div class="field-foot"><span>Be specific for better results.</span><span id="topic-count">0 / 240</span></div>
+        <div class="idea-row"><span>QUICK IDEAS</span><button class="idea" data-topic="The most mysterious places on Earth">Mysterious places</button><button class="idea" data-topic="Unexpected facts about space">Space facts</button><button class="idea" data-topic="The science behind everyday habits">Everyday science</button></div>
+        <button class="primary wide" id="script-btn"><span>✦</span> Generate script & scene prompts <b>→</b></button>
+        <p class="hint" id="script-hint">AI script generation uses your OpenAI key when configured. A built-in template works without it.</p>
+      </section>
+
+      <section class="section-heading compact"><div><div class="eyebrow">02 / REVIEW YOUR STORY</div><h3>Script & scene plan</h3></div><span class="muted">EDIT BEFORE GENERATING</span></section>
+      <section class="panel script-panel">
+        <div class="empty-state" id="script-empty"><div class="empty-icon">✎</div><strong>Your script will appear here</strong><span>Enter a topic and generate your story first.</span></div>
+        <div id="script-editor" class="hidden">
+          <div class="script-title-row"><label for="video-title">VIDEO TITLE</label><span class="pill">DRAFT</span></div>
+          <input id="video-title" maxlength="100" placeholder="Short title">
+          <label for="narration">VOICEOVER SCRIPT</label>
+          <textarea id="narration" rows="6" maxlength="4000"></textarea>
+          <label>VISUAL SCENES</label>
+          <div id="scene-list" class="scene-list"></div>
+          <div class="script-actions"><button class="secondary" id="copy-script">Copy script</button><button class="secondary" id="caption-download">Download captions (.srt)</button></div>
+        </div>
+      </section>
+
+      <section class="section-heading compact"><div><div class="eyebrow">03 / GENERATE</div><h3>Bring it to life</h3></div><span class="muted">AI VIDEO + NARRATION</span></section>
+      <section class="panel generate-panel">
+        <div class="generation-info"><div class="mini-icon">▧</div><div><strong>AI-generated vertical scene</strong><span>One generated visual clip, formatted for a 9:16 Short.</span></div><span class="pill">9:16</span></div>
+        <div class="generation-info"><div class="mini-icon">◖</div><div><strong>AI voiceover</strong><span>Natural narration generated from your script.</span></div><span class="pill">MP3</span></div>
+        <div class="generation-info"><div class="mini-icon">CC</div><div><strong>Caption file</strong><span>Downloadable subtitle file (.srt).</span></div><span class="pill">SRT</span></div>
+        <button class="primary wide" id="video-btn" disabled>Generate AI video <b>→</b></button>
+        <button class="secondary wide" id="voice-btn" disabled>Generate voiceover + captions</button>
+        <div class="progress-wrap hidden" id="progress-wrap"><div class="progress-top"><span id="progress-label">Preparing…</span><span id="progress-percent">0%</span></div><div class="progress-track"><div id="progress-bar"></div></div><p id="progress-detail">This can take several minutes depending on the video model.</p></div>
+        <div class="error-box hidden" id="error-box" role="alert"></div>
+      </section>
+
+      <section class="section-heading compact"><div><div class="eyebrow">04 / EXPORT</div><h3>Your finished Short</h3></div><span class="muted">DOWNLOAD TO UPLOAD</span></section>
+      <section class="panel export-panel">
+        <div class="preview-wrap" id="preview-wrap"><div class="preview-placeholder"><div class="preview-play">▶</div><span>YOUR VIDEO PREVIEW</span><small>Generated video appears here</small></div></div>
+        <div class="export-actions">
+          <button class="primary" id="assemble-btn" disabled>Combine video + voice <span>→</span></button>
+          <a class="secondary disabled-link" id="download-video" aria-disabled="true">Download MP4</a>
+          <a class="secondary disabled-link" id="download-audio" aria-disabled="true">Download MP3</a>
+          <a class="secondary disabled-link" id="download-srt" aria-disabled="true">Download SRT</a>
+        </div>
+        <p class="hint">This studio downloads files only. Review the finished video, title, rights and YouTube settings before uploading. It does not automatically publish.</p>
+      </section>
+
+      <section class="workflow" id="workflow">
+        <div class="eyebrow">THE WORKFLOW</div><h3>From blank page to upload-ready.</h3>
+        <div class="workflow-grid">
+          <div><b>01</b><strong>Pick a topic</strong><span>Start with a subject or idea.</span></div>
+          <div><b>02</b><strong>Shape the story</strong><span>Generate and edit your narration.</span></div>
+          <div><b>03</b><strong>Create assets</strong><span>Generate video, voice and captions.</span></div>
+          <div><b>04</b><strong>Export & review</strong><span>Download, check and upload yourself.</span></div>
+        </div>
+      </section>
+      <footer><span>CART3R AI SHORTS <b>V1.0</b></span><span>CREATE RESPONSIBLY · REVIEW BEFORE POSTING</span></footer>
+    </main>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
